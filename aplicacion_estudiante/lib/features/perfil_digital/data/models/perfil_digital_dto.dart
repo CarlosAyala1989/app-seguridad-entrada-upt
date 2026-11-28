@@ -52,10 +52,7 @@ final class PerfilDigitalDto {
         json['codigo_institucional'],
         'codigo_institucional',
       ),
-      institutionalEmail: requiredString(
-        json['correo_institucional'],
-        'correo_institucional',
-      ),
+      institutionalEmail: json['correo_institucional'] as String? ?? '',
       role: roles.first as String,
       // Docentes y trabajadores no tienen perfil académico.
       school: escuela is String && escuela.trim().isNotEmpty

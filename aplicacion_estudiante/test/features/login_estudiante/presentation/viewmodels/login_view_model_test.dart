@@ -90,6 +90,7 @@ void main() {
     setUp(() {
       repository = FakeLoginEstudianteRepository();
       viewModel = LoginViewModel(
+        soloIntranet: false,
         obtenerCaptchaUseCase: ObtenerCaptchaUseCase(repository),
         verificarIntranetUseCase: VerificarIntranetUseCase(repository),
         iniciarGoogleUseCase: IniciarGoogleUseCase(repository),
@@ -109,6 +110,7 @@ void main() {
       'si el navegador devuelve false, no inicia la espera de Google',
       () async {
         final vm = LoginViewModel(
+          soloIntranet: false,
           obtenerCaptchaUseCase: ObtenerCaptchaUseCase(repository),
           verificarIntranetUseCase: VerificarIntranetUseCase(repository),
           iniciarGoogleUseCase: IniciarGoogleUseCase(repository),
@@ -135,6 +137,7 @@ void main() {
       () async {
         var llamadas = 0;
         final vm = LoginViewModel(
+          soloIntranet: false,
           obtenerCaptchaUseCase: ObtenerCaptchaUseCase(repository),
           verificarIntranetUseCase: VerificarIntranetUseCase(repository),
           iniciarGoogleUseCase: IniciarGoogleUseCase(repository),

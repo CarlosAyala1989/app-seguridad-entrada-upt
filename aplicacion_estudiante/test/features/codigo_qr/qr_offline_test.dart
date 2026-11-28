@@ -124,7 +124,7 @@ final class _Ubicacion implements UbicacionRepository {
 /// API del QR en línea que nunca responde porque no hay internet.
 final class _ApiSinRed implements CodigoQrRepository {
   @override
-  Future<CodigoQr> generar(UbicacionDispositivo ubicacion) async =>
+  Future<CodigoQr> generar(UbicacionDispositivo? ubicacion) async =>
       throw const NetworkFailure();
 
   @override
@@ -348,6 +348,7 @@ void main() {
       final api = _ApiSinRed();
       vm = CodigoQrViewModel(
         generarCodigoQr: GenerarCodigoQrUseCase(
+          sinUbicacion: false,
           obtenerUbicacion: ObtenerUbicacionConfiableUseCase(
             _Ubicacion(() => ahora),
             ahora: () => ahora,

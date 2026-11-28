@@ -9,7 +9,7 @@ final class CodigoQrRepositoryImpl implements CodigoQrRepository {
   final CodigoQrRemoteDataSource _remoteDataSource;
 
   @override
-  Future<CodigoQr> generar(UbicacionDispositivo ubicacion) async {
+  Future<CodigoQr> generar(UbicacionDispositivo? ubicacion) async {
     final dto = await _remoteDataSource.generar(ubicacion);
     return dto.toDomain();
   }

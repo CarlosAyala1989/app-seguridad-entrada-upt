@@ -23,8 +23,10 @@ final class VerificacionIntranet {
     required this.verificacionIntranetId,
     required this.verificacionExpiraEn,
     this.escuelaProfesional,
+    this.sesion,
   });
 
+  final SesionEstudiante? sesion;
   final String codigo;
   final String nombreApellidos;
   final String verificacionIntranetId;

@@ -17,6 +17,7 @@ final class LoginViewModel {
     required VerificarIntranetUseCase verificarIntranetUseCase,
     required IniciarGoogleUseCase iniciarGoogleUseCase,
     required ConsultarEstadoGoogleUseCase consultarEstadoGoogleUseCase,
+    this.soloIntranet = true,
     Future<bool> Function(Uri) abrirAutorizacion = abrirPaginaPublica,
   }) : _obtenerCaptchaUseCase = obtenerCaptchaUseCase,
        _verificarIntranetUseCase = verificarIntranetUseCase,
@@ -26,6 +27,7 @@ final class LoginViewModel {
     _emitir(const LoginInitialState());
   }
 
+  final bool soloIntranet;
   final ObtenerCaptchaUseCase _obtenerCaptchaUseCase;
   final VerificarIntranetUseCase _verificarIntranetUseCase;
   final IniciarGoogleUseCase _iniciarGoogleUseCase;
@@ -69,7 +71,7 @@ final class LoginViewModel {
     }
   }
 
-  /// 2. Valida las credenciales de intranet y prepara la autorización de Google.
+  /// Verifica la intranet e inicia sesión directamente en esta variante.
   Future<void> verificarIntranet({
     required String transaccionId,
     required String codigo,
@@ -117,7 +119,21 @@ final class LoginViewModel {
         captcha: captchaLimpio,
       );
 
-      // Prepara la URL de Google sin abrirla automáticamente
+      if (soloIntranet) {
+        final sesion = verificacion.sesion;
+        if (sesion == null) {
+          _emitir(
+            const LoginErrorState(
+              mensaje:
+                  'El servidor no corresponde a la versión con acceso por intranet. Contacta con soporte.',
+            ),
+          );
+          return;
+        }
+        _emitir(LoginExitosoState(sesion.usuario));
+        return;
+      }
+      // Flujo conservado para pruebas de la implementación anterior.
       await _prepararGoogle(verificacion);
     } on Failure catch (e) {
       _emitir(LoginErrorState(mensaje: e.message));

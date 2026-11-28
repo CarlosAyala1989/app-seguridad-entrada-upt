@@ -63,7 +63,7 @@ final class _Repositorio implements CodigoQrRepository {
   Future<void>? esperaGeneracion;
 
   @override
-  Future<CodigoQr> generar(UbicacionDispositivo ubicacion) async {
+  Future<CodigoQr> generar(UbicacionDispositivo? ubicacion) async {
     final f = fallaAlGenerar;
     if (f != null) throw f;
     generados++;
@@ -100,6 +100,7 @@ void main() {
     ubicacion = _Ubicacion(() => ahora);
     vm = CodigoQrViewModel(
       generarCodigoQr: GenerarCodigoQrUseCase(
+        sinUbicacion: false,
         obtenerUbicacion: ObtenerUbicacionConfiableUseCase(
           ubicacion,
           ahora: () => ahora,
@@ -211,7 +212,11 @@ void main() {
   testWidgets(
     'la pantalla suspende el QR al ocultarse y no renueva al volver',
     (tester) async {
-      await tester.pumpWidget(MaterialApp(home: CodigoQrPage(viewModel: vm)));
+      await tester.pumpWidget(
+        MaterialApp(
+          home: CodigoQrPage(ubicacionRequerida: true, viewModel: vm),
+        ),
+      );
       await vm.generar();
       await tester.pump();
       tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);

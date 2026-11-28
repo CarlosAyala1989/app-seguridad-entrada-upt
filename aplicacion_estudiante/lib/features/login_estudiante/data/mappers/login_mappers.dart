@@ -44,6 +44,7 @@ extension CaptchaIntranetDtoMapper on CaptchaIntranetDto {
 extension VerificacionIntranetDtoMapper on VerificacionIntranetDto {
   VerificacionIntranet toDomain() {
     return VerificacionIntranet(
+      sesion: sesion?.toDomain(),
       codigo: codigo,
       nombreApellidos: nombreApellidos,
       verificacionIntranetId: verificacionIntranetId,

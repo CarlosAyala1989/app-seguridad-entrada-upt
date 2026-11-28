@@ -5,8 +5,8 @@ import '../domain/entities/aviso_privacidad.dart';
 /// Describe solo lo que la app y la API hacen hoy; si el equipo cambia qué
 /// datos se guardan o cuánto tiempo, este texto debe actualizarse.
 final avisoPrivacidadVigente = AvisoPrivacidad(
-  version: '1.2',
-  vigenteDesde: DateTime(2026, 11, 26),
+  version: '1.3',
+  vigenteDesde: DateTime(2026, 11, 27),
   secciones: const [
     SeccionAviso(
       titulo: 'Quién trata tus datos',
@@ -14,7 +14,7 @@ final avisoPrivacidadVigente = AvisoPrivacidad(
         'Carlos Daniel Ayala Ramos es el responsable de este servicio de '
             'identidad digital para estudiantes de la Universidad Privada de '
             'Tacna (UPT). La app acredita tu identidad y autorización de ingreso '
-            'al campus. Las cuentas académicas y de Google son servicios '
+            'al campus. Las cuentas académicas de intranet son servicios '
             'institucionales independientes.',
         'Contacto de soporte y privacidad: ca2022074266@virtual.upt.pe.',
       ],
@@ -22,16 +22,14 @@ final avisoPrivacidadVigente = AvisoPrivacidad(
     SeccionAviso(
       titulo: 'Qué datos usa la aplicación',
       parrafos: [
-        'Identidad institucional: nombre, código, correo @virtual.upt.pe, '
-            'fotografía, rol, escuela y el estado de tu verificación y de tu '
-            'acceso.',
+        'Identidad institucional: nombre, código, rol, escuela y el estado '
+            'de tu verificación y de tu acceso. El correo y la fotografía son '
+            'opcionales; no se obtienen de un proveedor externo de acceso.',
         'Inicio de sesión: tu código y contraseña de la intranet se usan solo '
             'para comprobar que eres miembro de la UPT. La aplicación no '
             'guarda tu contraseña.',
         'Sesión: los datos de tu sesión se guardan en el almacenamiento '
             'seguro de tu teléfono y se borran al cerrar sesión.',
-        'Ubicación: latitud, longitud, precisión y hora, únicamente cuando '
-            'pides un código QR.',
         'QR sin conexión: un identificador aleatorio de esta instalación '
             'vincula el teléfono con tu cuenta. El secreto para generar los '
             'códigos se guarda en el almacenamiento seguro del teléfono.',
@@ -40,22 +38,15 @@ final avisoPrivacidadVigente = AvisoPrivacidad(
       ],
     ),
     SeccionAviso(
-      titulo: 'Cómo se usa tu ubicación',
+      titulo: 'Ubicación y códigos QR',
       parrafos: [
-        'Se obtiene cuando pulsas «Generar código QR» y en las renovaciones '
-            'del código mientras esa pantalla permanece abierta y la app '
-            'está en primer plano. Las renovaciones se detienen al salir de '
-            'la app. No se solicita ubicación en segundo plano.',
-        'Se envía al servicio de identidad para comprobar que estás en una zona '
-            'permitida del campus. El servidor la registra junto al código '
-            'emitido para dejar constancia de esa comprobación.',
-        'No va dentro del código QR: el código es un identificador opaco que '
-            'no contiene tu nombre, correo ni coordenadas.',
-        'Puedes negar el permiso. Sin él no podrás generar el código QR, pero '
-            'podrás seguir viendo tu identidad digital, historial y avisos. '
-            'Un QR sin conexión previamente preparado no usa el GPS.',
-        'Puedes retirar el permiso desde «Cuenta y ayuda» → «Gestionar '
-            'permisos del teléfono», o desde los ajustes del sistema.',
+        'Esta versión no solicita el permiso de ubicación ni consulta el GPS. '
+            'No obtiene ni transmite coordenadas del teléfono.',
+        'Puedes generar y presentar tu QR desde cualquier lugar. El código '
+            'sigue requiriendo una identidad verificada, una cuenta activa y '
+            'autorizada; tiene vigencia limitada y un solo uso.',
+        'El QR es un identificador opaco: no contiene tu nombre, correo ni '
+            'coordenadas. Sus renovaciones se detienen al salir de la app.',
       ],
     ),
     SeccionAviso(
@@ -71,9 +62,9 @@ final avisoPrivacidadVigente = AvisoPrivacidad(
       titulo: 'Autenticación y servicios que intervienen',
       parrafos: [
         'El servicio de identidad valida tus credenciales con la intranet '
-            'académica de la UPT. Google verifica la cuenta institucional '
-            '@virtual.upt.pe y facilita los datos de identidad autorizados '
-            'para completar la verificación.',
+            'académica de la UPT mediante tu código, contraseña y CAPTCHA. '
+            'Esta verificación permite iniciar sesión y confirmar la titularidad '
+            'al solicitar la eliminación de la cuenta.',
         'El servicio de identidad y los puntos de control procesan los datos '
             'necesarios para validar el ingreso. En «Política de privacidad '
             'en línea» puedes consultar quién administra el servicio, sus '
@@ -105,7 +96,7 @@ final avisoPrivacidadVigente = AvisoPrivacidad(
             'historial conservado por el servicio. Para iniciar la '
             'eliminación de la cuenta y sus datos, entra a «Cuenta y ayuda» '
             '→ «Eliminar mi cuenta».',
-        'Los registros de acceso, avisos, ubicaciones de emisión de QR, '
+        'Los registros de acceso, avisos, '
             'intentos de autenticación y auditorías vinculados a estudiantes '
             'se depuran al superar los 30 días. La identidad y las '
             'vinculaciones necesarias para mantener tu cuenta se conservan '

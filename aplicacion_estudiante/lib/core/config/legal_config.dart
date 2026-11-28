@@ -4,15 +4,15 @@ final class LegalConfig {
   const LegalConfig({
     this.privacidad = const String.fromEnvironment(
       'URL_PRIVACIDAD_UPT',
-      defaultValue: 'https://ingreso-upt.fottuto.men/privacidad',
+      defaultValue: 'https://ingresoupt-estudiante.fottuto.men/privacidad',
     ),
     this.soporte = const String.fromEnvironment(
       'URL_SOPORTE_UPT',
-      defaultValue: 'https://ingreso-upt.fottuto.men/soporte',
+      defaultValue: 'https://ingresoupt-estudiante.fottuto.men/soporte',
     ),
     this.eliminarCuenta = const String.fromEnvironment(
       'URL_ELIMINAR_CUENTA_UPT',
-      defaultValue: 'https://ingreso-upt.fottuto.men/eliminar-cuenta',
+      defaultValue: 'https://ingresoupt-estudiante.fottuto.men/eliminar-cuenta',
     ),
   });
 

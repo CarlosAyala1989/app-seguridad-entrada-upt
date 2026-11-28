@@ -16,9 +16,9 @@ export function crearServidor({ config = cargarConfiguracion(), solicitar = fetc
     const coincidencia = entrada?.slice(nombreCookie.length + 1).match(patronCookie);
     return coincidencia ? { id: coincidencia[1], verificador: coincidencia[2] } : null;
   };
-  const api = async (operacion, datos) => {
+  const api = async (operacion, datos, esperaMs = 12_000) => {
     const respuesta = await solicitar(`${config.api}/cuenta/eliminacion/${operacion}`, {
-      method: 'POST', redirect: 'error', signal: AbortSignal.timeout(12_000),
+      method: 'POST', redirect: 'error', signal: AbortSignal.timeout(esperaMs),
       headers: { 'content-type': 'application/json', accept: 'application/json' }, body: JSON.stringify(datos),
     });
     const contenido = await respuesta.json();
@@ -41,7 +41,7 @@ export function crearServidor({ config = cargarConfiguracion(), solicitar = fetc
   };
 
   const servidor = createServer(async (req, res) => {
-    res.setHeader('Content-Security-Policy', "default-src 'none'; style-src 'self'; img-src 'self'; form-action 'self' https://accounts.google.com; base-uri 'none'; frame-ancestors 'none'");
+    res.setHeader('Content-Security-Policy', "default-src 'none'; style-src 'self'; img-src 'self' data:; form-action 'self'; base-uri 'none'; frame-ancestors 'none'");
     res.setHeader('X-Content-Type-Options', 'nosniff');
     res.setHeader('X-Frame-Options', 'DENY');
     // Conserva Origin en formularios propios sin enviar Referer a otros sitios.
@@ -75,9 +75,14 @@ export function crearServidor({ config = cargarConfiguracion(), solicitar = fetc
             mensaje = error.estado && error.estado < 500 ? error.message : 'No pudimos consultar el servicio. Vuelve a cargar esta página antes de iniciar otro proceso.';
           }
         }
-        return enviar(res, eliminacion(config, estado, mensaje));
+        let captcha;
+        if (!estado || !['LISTA', 'COMPLETADA'].includes(estado.estado)) {
+          try { captcha = await api('intranet/captcha', {}, 45_000); }
+          catch { mensaje = 'No pudimos cargar el CAPTCHA de la intranet. Vuelve a consultar para reintentar.'; }
+        }
+        return enviar(res, eliminacion(config, estado, mensaje, captcha));
       }
-      if (req.method !== 'POST' || !['/acciones/eliminacion/iniciar', '/acciones/eliminacion/confirmar', '/acciones/eliminacion/cancelar'].includes(ruta)) return enviar(res, noEncontrada(config));
+      if (req.method !== 'POST' || !['/acciones/eliminacion/verificar', '/acciones/eliminacion/confirmar', '/acciones/eliminacion/cancelar'].includes(ruta)) return enviar(res, noEncontrada(config));
       if (req.headers.origin !== config.origen || req.headers['sec-fetch-site'] === 'cross-site') {
         return enviar(res, fallo(config, 'Abre el proceso desde este sitio para continuar de forma segura.', 403));
       }
@@ -88,14 +93,14 @@ export function crearServidor({ config = cargarConfiguracion(), solicitar = fetc
         if (Buffer.byteLength(cuerpo) > 8192) return enviar(res, fallo(config, 'El formulario supera el tamaño permitido.', 413));
       }
       const datos = new URLSearchParams(cuerpo);
-      if (ruta.endsWith('/iniciar')) {
+      if (ruta.endsWith('/verificar')) {
         const verificador = randomBytes(32).toString('base64url');
-        const resultado = await api('iniciar', { verificador });
-        const autorizacion = new URL(resultado.url_autorizacion);
-        if (autorizacion.protocol !== 'https:' || autorizacion.hostname !== 'accounts.google.com' || autorizacion.username || autorizacion.password || (autorizacion.port && autorizacion.port !== '443') || !/^[a-f0-9-]{36}$/.test(resultado.id)) {
-          throw new Error('Destino de autorización no válido.');
-        }
-        return redirigir(res, autorizacion.href, cookie(`${resultado.id}.${verificador}`));
+        const resultado = await api('intranet/verificar', {
+          verificador, transaccion_id: datos.get('transaccion_id'), codigo: datos.get('codigo'),
+          contrasena: datos.get('contrasena'), captcha: datos.get('captcha'),
+        }, 120_000);
+        if (!/^[a-f0-9-]{36}$/.test(resultado.id) || resultado.estado !== 'LISTA') throw new Error('Respuesta de verificación no válida.');
+        return redirigir(res, '/eliminar-cuenta', cookie(`${resultado.id}.${verificador}`));
       }
       const credencial = leerCredencial(req);
       if (ruta.endsWith('/cancelar')) {

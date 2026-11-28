@@ -48,7 +48,21 @@ final class LoginEstudianteRepositoryImpl implements LoginEstudianteRepository {
         contrasena: contrasena,
         captcha: captcha,
       );
-      return dto.toDomain();
+      final resultado = dto.toDomain();
+      final sesion = resultado.sesion;
+      if (sesion != null) {
+        if (!sesion.tieneRolPermitido) throw const RolNoAutorizadoFailure();
+        await _sessionStorage.guardarTokens(
+          tokenAcceso: sesion.tokenAcceso,
+          tokenRenovacion: sesion.tokenRenovacion,
+          tokenAccesoExpiraEn: sesion.tokenAccesoExpiraEn,
+          tokenRenovacionExpiraEn: sesion.tokenRenovacionExpiraEn,
+        );
+        await _guardarUsuario(sesion.usuario);
+      }
+      return resultado;
+    } on LoginFailure {
+      rethrow;
     } on UnauthorizedFailure catch (e) {
       throw CredencialesInvalidasFailure(e.message);
     } on NetworkFailure catch (e) {

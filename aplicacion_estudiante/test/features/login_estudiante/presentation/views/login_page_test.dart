@@ -19,6 +19,7 @@ void main() {
       addTearDown(tester.view.resetDevicePixelRatio);
       final repository = FakeLoginEstudianteRepository();
       final viewModel = LoginViewModel(
+        soloIntranet: false,
         obtenerCaptchaUseCase: ObtenerCaptchaUseCase(repository),
         verificarIntranetUseCase: VerificarIntranetUseCase(repository),
         iniciarGoogleUseCase: IniciarGoogleUseCase(repository),
@@ -47,6 +48,7 @@ void main() {
     (tester) async {
       final repository = FakeLoginEstudianteRepository();
       final viewModel = LoginViewModel(
+        soloIntranet: false,
         obtenerCaptchaUseCase: ObtenerCaptchaUseCase(repository),
         verificarIntranetUseCase: VerificarIntranetUseCase(repository),
         iniciarGoogleUseCase: IniciarGoogleUseCase(repository),

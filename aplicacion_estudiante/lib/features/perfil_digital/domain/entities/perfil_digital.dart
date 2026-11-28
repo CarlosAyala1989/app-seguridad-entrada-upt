@@ -30,7 +30,6 @@ final class PerfilDigital {
   bool get tieneDatosMinimos =>
       nombreCompleto.trim().isNotEmpty &&
       codigoInstitucional.trim().isNotEmpty &&
-      correoInstitucional.trim().isNotEmpty &&
       rol.trim().isNotEmpty &&
       escuela.trim().isNotEmpty &&
       estadoVerificacion.trim().isNotEmpty &&

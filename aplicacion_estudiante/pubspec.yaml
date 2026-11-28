@@ -1,7 +1,7 @@
 name: aplicacion_estudiante
 description: Aplicación de identidad digital y control de acceso de la UPT.
 publish_to: 'none'
-version: 1.0.0+1
+version: 1.0.0+2
 
 environment:
   sdk: ^3.10.0

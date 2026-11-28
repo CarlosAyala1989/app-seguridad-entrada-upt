@@ -1,50 +1,43 @@
-# Comprobaciones realizadas el 26/11/2026
+# Validación de aplicacion-sin-google
+
+Comprobaciones del 27 y 28/11/2026, exclusivamente en esta rama.
 
 | Comprobación | Resultado |
 | --- | --- |
-| Suite completa de API en MariaDB 11.8.9 aislada | 154 pruebas aprobadas, sin omisiones. |
-| Eliminación y conservación en MySQL 8.4.11 aislado | 11 pruebas aprobadas. |
-| Portal: rutas, Referrer-Policy, cookies, CSRF, confirmación, fallo de API y redirección | 6 pruebas aprobadas. |
-| Aplicación de estudiante: privacidad y cuenta/ayuda | 12 pruebas aprobadas. |
-| Análisis Flutter y comprobación de configuración iOS fuente | Sin incidencias. |
-| Sintaxis de los módulos nuevos y repositorio de registro modificado | Correcta. |
-| Dockerfile del portal | Imagen construida y proceso saludable. |
-| Rutas del contenedor | `/privacidad`, `/soporte`, `/eliminar-cuenta`: HTTP 200. |
+| API completa en MySQL 8.4 aislado | 161 pruebas aprobadas, sin omisiones. |
+| App de estudiante | 195 pruebas aprobadas; análisis Flutter sin incidencias. |
+| Portal | 6 pruebas aprobadas y sintaxis correcta. |
+| API integrada en el repositorio de app | 7 pruebas específicas de intranet/QR global/eliminación aprobadas. |
+| Análisis estático de API integrada | 110 archivos JavaScript comprobados. |
+| Fuente y configuración de App Store | Verificación local correcta. |
+| Dockerfile de API y portal | Ambas imágenes construidas. |
+| Arranque de ambos contenedores | Saludables; healthchecks HTTP 200. |
+| API de la imagen | Autenticación INTRANET, geocerca desactivada, rutas Google HTTP 404. |
+| Intranet real desde la imagen API | CAPTCHA PNG obtenido, HTTP 200. |
+| Portal desde la imagen | Privacidad, soporte y eliminación HTTP 200; formulario y CAPTCHA visibles en HTML, sin Google. |
+| Base remota respaldoseguridad | 17 migraciones, 5 roles, 8 configuraciones, administrador inicial y agrupador GLOBAL. |
 
-Las bases de pruebas son contenedores locales separados, con datos ficticios.
-No se aplicaron migraciones ni eliminaciones a producción. Las pruebas cubren
-rollback, invalidación de sesión y QR por retirada de registros, separación de
-otros usuarios, reintentos, nonce/PKCE, expiración, persistencia entre instancias,
-retención y restricción institucional seudonimizada.
+Las pruebas de datos utilizan una base MySQL local separada con identidades
+ficticias. Cubren consumo de verificaciones, CAPTCHA fallido y reutilizado,
+registro sin correo inventado, sesión, QR sin GPS, lectura sin coordenadas,
+uso único, cuentas deshabilitadas, eliminación con confirmación, revocación,
+reintentos, cuentas recreadas, roles compartidos y restricción institucional
+seudonimizada. El código de Google y geocerca anterior permanece probado fuera
+del flujo activo de esta rama.
 
-La validación Google de las pruebas utiliza un proveedor simulado dentro del
-proceso de pruebas; la imagen del portal no incluye ese proveedor ni un modo
-de borrado ficticio. Hay que comprobar el Google real después de registrar los
-dominios y el callback en Google Cloud y Dokploy.
+La base remota indicada por el responsable estaba vacía. Se preparó con sus
+migraciones, catálogos, cuenta administrativa y acceso lógico GLOBAL. No se
+copiaron estudiantes ni credenciales académicas de la versión main. Las claves
+y datos de conexión están en el archivo local ignorado `.env.aplicacion-sin-google`.
 
-No se realizó revisión visual interactiva: el navegador de la sesión no estaba
-disponible. Antes de publicar, comprobar las páginas en Safari/iPhone, móvil y
-escritorio, completar el flujo real con una cuenta de prueba, configurar los
-respaldos/logs externos con máximo 30 días y seguir la guía de App Store.
+La imagen API se construyó localmente con `docker build --network=host` después
+de un error de conectividad al registro npm en la red de build predeterminada.
+Ambas imágenes se ejecutaron y comprobaron en una red Docker privada normal.
+Los Dockerfile no contienen secretos ni dependen de ese parámetro de build.
 
-Las URL finales de la app usan `https://ingreso-upt.fottuto.men`. En la
-comprobación del despliegue del 26/11/2026, `/salud`, `/privacidad`, `/soporte`
-y `/eliminar-cuenta` respondieron HTTP 200 por HTTPS. Tras completar la
-configuración del despliegue, la API respondió HTTP 201 al iniciar la
-eliminación y el portal HTTP 303 hacia Google, con el callback de eliminación,
-PKCE, nonce y cookie segura. No se inició sesión en Google ni se eliminó
-ninguna cuenta durante esta comprobación. Falta completar el flujo real con
-una cuenta de prueba antes de publicar la app.
-
-También se observó que Cloudflare ocultaba el correo mediante un script
-incompatible con la CSP del portal. Se añadió `Cache-Control: no-transform`
-y se comprobó el correo público y su enlace `mailto:` en el despliegue.
-
-La captura del navegador mostró un HTTP 403 al pulsar el formulario. La
-política `no-referrer` puede convertir su encabezado `Origin` en `null`, aunque
-el formulario pertenezca al portal. La prueba HTTP anterior enviaba `Origin`
-explícitamente y no detectaba ese caso. Se cambia la política a `same-origin`,
-sin aceptar orígenes nulos ni retirar la protección CSRF. La prueba de regresión
-falla con la cabecera anterior y pasa con la corregida; también comprueba que
-se rechacen orígenes ajenos, ausentes, nulos y solicitudes `cross-site`.
-Recargar la página antes de repetir el proceso para recibir la nueva política.
+La prueba real de intranet obtuvo el CAPTCHA; no se introdujeron credenciales
+académicas ni se eliminó una cuenta de la base remota. Antes de enviar a Apple,
+completar acceso y eliminación con una cuenta real desechable, probar en Safari,
+iPhone/iPad y TestFlight, y completar firma/metadatos. Los dominios nuevos deben
+configurarse en aplicaciones Dokploy independientes que desplieguen esta rama.
+La retención de respaldos y logs externos se configura en el proveedor.

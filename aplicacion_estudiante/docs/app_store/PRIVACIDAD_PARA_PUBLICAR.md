@@ -1,33 +1,22 @@
-# Política de privacidad para publicar
+# Política de esta variante
 
-La política completa está publicada en
-[ingreso-upt.fottuto.men/privacidad](https://ingreso-upt.fottuto.men/privacidad) desde el
-[portal de privacidad](../../../portal-privacidad-upt/README.md).
-Su texto vive en `portal-privacidad-upt/src/paginas.js`; el aviso de la app es la
-versión 1.2, del 26/11/2026.
+Política y aviso 1.3, 27/11/2026. La web de esta rama se publicará en
+https://ingresoupt-estudiante.fottuto.men/privacidad y usa el mismo texto de
+tratamiento que la app: acceso por intranet, ausencia de GPS y eliminación por
+credenciales de intranet con confirmación.
 
-Datos indicados por el usuario:
+Responsable: Carlos Daniel Ayala Ramos. Contacto: ca2022074266@virtual.upt.pe.
+Retención de registros: 30 días. La identidad se mantiene mientras exista la
+cuenta; la contraseña de intranet no se almacena. Las solicitudes de borrado
+caducan en 10 minutos. Al confirmar se retira la cuenta y sus datos asociados de
+la base operativa. Una restricción institucional se conserva separada, mediante
+HMAC y sin datos legibles, durante como máximo 30 días o su vencimiento anterior.
 
-- Responsable: Carlos Daniel Ayala Ramos.
-- Contacto: ca2022074266@virtual.upt.pe.
-- Conservación de registros y respaldos: 30 días.
+El manifiesto no declara ubicación precisa y la app no consulta GPS. Correo y
+fotografía son opcionales; no se obtienen mediante Google ni se inventan correos.
+Confirmar los datos efectivamente tratados y el informe de privacidad del archivo
+antes de completar App Store Connect.
 
-La API depura registros de estudiantes de más de 30 días y permite eliminar
-la cuenta y sus datos de la base operativa mediante verificación y confirmación.
-La identidad básica y vinculaciones activas se mantienen mientras exista la
-cuenta. No se elimina la matrícula ni la cuenta académica externa. Si había una
-restricción de ingreso, se conserva por separado una referencia HMAC del código
-y su caducidad, por máximo 30 días o hasta su vencimiento anterior, según la
-regla indicada por el responsable. Se informa como dato seudonimizado, no anónimo.
-
-Las tres páginas públicas responden HTTP 200 por HTTPS. Antes de enviar la app,
-completar las variables de la API y el callback Google, identificar correctamente
-el alojamiento y comprobar el proceso real con una cuenta de prueba. El inicio
-de eliminación devuelve actualmente HTTP 503 (`RESTRICCIONES_NO_CONFIGURADAS`).
-Configurar por separado en Dokploy/proveedor el
-máximo de 30 días para respaldos, binlogs y logs; el código no administra esos
-servicios externos. Confirmar autorización de la UPT para las credenciales y marca.
-
-Las URL finales están incorporadas en la app y en `config/app_store.json`.
-Usar las mismas en App Store Connect: `/privacidad` para la política y
-`/soporte` para soporte, bajo `https://ingreso-upt.fottuto.men`.
+Configurar proveedores/alojamiento, autorización institucional y respaldos/logs
+externos con máximo de 30 días. Publicar el portal y comprobar el acceso y el
+borrado real con una cuenta de prueba antes de enviar la aplicación a revisión.

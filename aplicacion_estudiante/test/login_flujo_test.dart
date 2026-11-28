@@ -20,6 +20,7 @@ void main() {
   setUp(() {
     repository = MockLoginEstudianteRepository();
     viewModel = LoginViewModel(
+      soloIntranet: false,
       obtenerCaptchaUseCase: ObtenerCaptchaUseCase(repository),
       verificarIntranetUseCase: VerificarIntranetUseCase(repository),
       iniciarGoogleUseCase: IniciarGoogleUseCase(repository),
@@ -37,98 +38,104 @@ void main() {
     verifyZeroInteractions(repository);
   });
 
-  test('(b) flujo exitoso: autentica y carga íntegra la autorización', () async {
-    final verificacion = VerificacionIntranet(
-      codigo: '2020000000',
-      nombreApellidos: 'Estudiante de Prueba',
-      escuelaProfesional: 'Ingeniería de Sistemas',
-      verificacionIntranetId: 'ver-123',
-      verificacionExpiraEn: DateTime(2030),
-    );
-    final autorizacion = AutorizacionGoogle(
-      transaccionId: 'trx-google-1',
-      urlAutorizacion: Uri.parse('https://accounts.example.com/auth'),
-      expiraEn: DateTime(2030),
-    );
+  test(
+    '(b) flujo exitoso: autentica y carga íntegra la autorización',
+    () async {
+      final verificacion = VerificacionIntranet(
+        codigo: '2020000000',
+        nombreApellidos: 'Estudiante de Prueba',
+        escuelaProfesional: 'Ingeniería de Sistemas',
+        verificacionIntranetId: 'ver-123',
+        verificacionExpiraEn: DateTime(2030),
+      );
+      final autorizacion = AutorizacionGoogle(
+        transaccionId: 'trx-google-1',
+        urlAutorizacion: Uri.parse('https://accounts.example.com/auth'),
+        expiraEn: DateTime(2030),
+      );
 
-    when(
-      () => repository.verificarIntranet(
-        transaccionId: any(named: 'transaccionId'),
-        codigo: any(named: 'codigo'),
-        contrasena: any(named: 'contrasena'),
-        captcha: any(named: 'captcha'),
-      ),
-    ).thenAnswer((_) async => verificacion);
-    when(
-      () => repository.iniciarGoogle(
-        verificacionIntranetId: any(named: 'verificacionIntranetId'),
-      ),
-    ).thenAnswer((_) async => autorizacion);
+      when(
+        () => repository.verificarIntranet(
+          transaccionId: any(named: 'transaccionId'),
+          codigo: any(named: 'codigo'),
+          contrasena: any(named: 'contrasena'),
+          captcha: any(named: 'captcha'),
+        ),
+      ).thenAnswer((_) async => verificacion);
+      when(
+        () => repository.iniciarGoogle(
+          verificacionIntranetId: any(named: 'verificacionIntranetId'),
+        ),
+      ).thenAnswer((_) async => autorizacion);
 
-    await viewModel.verificarIntranet(
-      transaccionId: 'trx-captcha-1',
-      codigo: '2020000000',
-      contrasena: '123456',
-      captcha: 'AB12',
-    );
-
-    expect(viewModel.estadoActual, isA<LoginGooglePreparadoState>());
-    final estado = viewModel.estadoActual as LoginGooglePreparadoState;
-    expect(estado.transaccionId, autorizacion.transaccionId);
-    expect(estado.urlAutorizacion, autorizacion.urlAutorizacion);
-    expect(estado.expiraEn, autorizacion.expiraEn);
-    expect(estado.escuelaProfesional, 'Ingeniería de Sistemas');
-    // El paso 2 muestra con qué identidad se continúa.
-    expect(estado.codigo, verificacion.codigo);
-    expect(estado.nombreApellidos, verificacion.nombreApellidos);
-
-    verify(
-      () => repository.verificarIntranet(
+      await viewModel.verificarIntranet(
         transaccionId: 'trx-captcha-1',
         codigo: '2020000000',
         contrasena: '123456',
         captcha: 'AB12',
-      ),
-    ).called(1);
-    verify(
-      () => repository.iniciarGoogle(verificacionIntranetId: 'ver-123'),
-    ).called(1);
-  });
+      );
 
-  test('(c) flujo denegado: credenciales rechazadas, sin peticiones extra', () async {
-    when(
-      () => repository.verificarIntranet(
-        transaccionId: any(named: 'transaccionId'),
-        codigo: any(named: 'codigo'),
-        contrasena: any(named: 'contrasena'),
-        captcha: any(named: 'captcha'),
-      ),
-    ).thenAnswer((_) => Future.error(const CredencialesInvalidasFailure()));
+      expect(viewModel.estadoActual, isA<LoginGooglePreparadoState>());
+      final estado = viewModel.estadoActual as LoginGooglePreparadoState;
+      expect(estado.transaccionId, autorizacion.transaccionId);
+      expect(estado.urlAutorizacion, autorizacion.urlAutorizacion);
+      expect(estado.expiraEn, autorizacion.expiraEn);
+      expect(estado.escuelaProfesional, 'Ingeniería de Sistemas');
+      // El paso 2 muestra con qué identidad se continúa.
+      expect(estado.codigo, verificacion.codigo);
+      expect(estado.nombreApellidos, verificacion.nombreApellidos);
 
-    await viewModel.verificarIntranet(
-      transaccionId: 'trx-captcha-1',
-      codigo: '2020000000',
-      contrasena: '000000',
-      captcha: 'AB12',
-    );
+      verify(
+        () => repository.verificarIntranet(
+          transaccionId: 'trx-captcha-1',
+          codigo: '2020000000',
+          contrasena: '123456',
+          captcha: 'AB12',
+        ),
+      ).called(1);
+      verify(
+        () => repository.iniciarGoogle(verificacionIntranetId: 'ver-123'),
+      ).called(1);
+    },
+  );
 
-    expect(viewModel.estadoActual, isA<LoginErrorState>());
-    final estado = viewModel.estadoActual as LoginErrorState;
-    expect(estado.mensaje, 'Credenciales de intranet no válidas.');
+  test(
+    '(c) flujo denegado: credenciales rechazadas, sin peticiones extra',
+    () async {
+      when(
+        () => repository.verificarIntranet(
+          transaccionId: any(named: 'transaccionId'),
+          codigo: any(named: 'codigo'),
+          contrasena: any(named: 'contrasena'),
+          captcha: any(named: 'captcha'),
+        ),
+      ).thenAnswer((_) => Future.error(const CredencialesInvalidasFailure()));
 
-    verify(
-      () => repository.verificarIntranet(
-        transaccionId: any(named: 'transaccionId'),
-        codigo: any(named: 'codigo'),
-        contrasena: any(named: 'contrasena'),
-        captcha: any(named: 'captcha'),
-      ),
-    ).called(1);
-    verifyNever(
-      () => repository.iniciarGoogle(
-        verificacionIntranetId: any(named: 'verificacionIntranetId'),
-      ),
-    );
-    verifyNever(() => repository.consultarEstadoGoogle(any()));
-  });
+      await viewModel.verificarIntranet(
+        transaccionId: 'trx-captcha-1',
+        codigo: '2020000000',
+        contrasena: '000000',
+        captcha: 'AB12',
+      );
+
+      expect(viewModel.estadoActual, isA<LoginErrorState>());
+      final estado = viewModel.estadoActual as LoginErrorState;
+      expect(estado.mensaje, 'Credenciales de intranet no válidas.');
+
+      verify(
+        () => repository.verificarIntranet(
+          transaccionId: any(named: 'transaccionId'),
+          codigo: any(named: 'codigo'),
+          contrasena: any(named: 'contrasena'),
+          captcha: any(named: 'captcha'),
+        ),
+      ).called(1);
+      verifyNever(
+        () => repository.iniciarGoogle(
+          verificacionIntranetId: any(named: 'verificacionIntranetId'),
+        ),
+      );
+      verifyNever(() => repository.consultarEstadoGoogle(any()));
+    },
+  );
 }

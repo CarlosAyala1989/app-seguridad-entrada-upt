@@ -54,6 +54,8 @@ details p{padding:14px 0 0}
 .confirmacion h2{color:#287045}
 .panel-borrado form{margin-top:22px}
 label{display:block;font-weight:600;margin-bottom:8px}
+.panel-borrado input+label{margin-top:18px}
+.captcha{display:block;max-width:100%;height:auto;margin-block:20px}
 .casilla{display:flex;align-items:flex-start;gap:12px;font-weight:500;margin-bottom:20px}
 .casilla input{flex:0 0 auto;margin:6px 0 0;width:20px;height:20px;accent-color:var(--azul)}
 input:not([type=checkbox]){display:block;width:min(100%,360px);min-height:48px;border:1px solid #8391a3;border-radius:5px;background:#fff;padding:10px 12px;font:inherit}

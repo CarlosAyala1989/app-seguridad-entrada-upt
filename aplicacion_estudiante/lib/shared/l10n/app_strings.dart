@@ -84,7 +84,7 @@ final class AppStrings {
       'Genera un código QR temporal para presentarlo en la puerta. Se '
       'renueva solo mientras tengas esta pantalla abierta.';
   static const generateQr = 'Generar código QR';
-  static const generatingQr = 'Obteniendo tu ubicación y generando el código…';
+  static const generatingQr = 'Generando tu código…';
   static const qrPassTitle = 'Pase de ingreso';
   static const qrPassSubtitle =
       'Acerca el código al lector del punto de acceso';
@@ -137,17 +137,16 @@ final class AppStrings {
   static const publicPrivacyPolicy = 'Política de privacidad en línea';
   static const supportTitle = 'Soporte y consultas sobre mis datos';
   static const institutionalAccountNotice =
-      'El acceso requiere una cuenta académica y un correo institucional '
-      '@virtual.upt.pe existentes. La app registra tu identidad digital '
-      'después de verificarlos.';
+      'El acceso requiere una cuenta de intranet académica de la UPT. '
+      'La app registra tu identidad digital después de verificar tus credenciales.';
   static const loginDataNotice =
       'Al verificar, envías tu código, contraseña y CAPTCHA al servicio de '
       'identidad para validarlos con la intranet de la UPT. La app no guarda '
-      'tu contraseña. Después confirmarás tu correo institucional con Google.';
+      'tu contraseña. Al completar la verificación entrarás a tu identidad digital.';
   static const permissionSettings = 'Gestionar permisos del teléfono';
   static const permissionSettingsHelp =
-      'Puedes retirar el permiso de ubicación en Ajustes. La biometría '
-      'es opcional y se configura desde tu identidad digital.';
+      'La biometría es opcional y se configura desde tu identidad digital. '
+      'Esta versión no solicita ubicación.';
   static const settingsOpenError =
       'Abre los ajustes de tu teléfono para gestionar los permisos de la app.';
   static const deleteAccount = 'Eliminar mi cuenta';

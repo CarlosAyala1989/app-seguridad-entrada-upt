@@ -1,60 +1,45 @@
-# Plantilla para App Review
+# Notas de revisión: variante intranet
 
-Completar antes de copiar en App Store Connect. No guardar contraseñas en Git.
+Completar las credenciales únicamente en App Store Connect; no guardarlas en Git.
 
-Identidad UPT Estudiante permite consultar la identidad institucional, presentar
-un QR temporal de ingreso, consultar historial y recibir avisos de acceso al
-campus de la Universidad Privada de Tacna. No hay compras, anuncios, contenido
-público generado por usuarios ni tracking publicitario.
+Identidad UPT Estudiante muestra la identidad institucional, permite presentar
+un QR temporal, consultar historial y recibir avisos de acceso. Esta versión
+requiere solamente una cuenta académica de intranet UPT existente. No utiliza
+Google para registro, acceso ni eliminación. No hay compras, anuncios ni tracking.
 
-Requiere credenciales académicas preexistentes y Google Workspace institucional
-@virtual.upt.pe. Primero verifica la intranet y después el correo. Registra la
-identidad digital del servicio, sin crear una cuenta académica de Google.
+## Acceso de prueba
 
-La excepción para cuentas educativas existentes de la directriz 4.8 fundamenta
-mantener la autenticación institucional sin añadir otro proveedor. Confirmar
-que corresponde al servicio ofrecido antes de enviar las notas.
-[Directriz 4.8](https://developer.apple.com/app-store/review/guidelines/#login-services).
+- Usuario: [CÓDIGO DE UNA CUENTA REAL DE INTRANET HABILITADA PARA REVISIÓN].
+- Contraseña: [COMPLETAR EN APP STORE CONNECT].
+- CAPTCHA: introducir los números que muestra el formulario y pulsar Verificar.
+- Contacto: Carlos Daniel Ayala Ramos, ca2022074266@virtual.upt.pe.
 
-## Acceso del revisor
+La cuenta de revisión debe poder autenticarse desde un dispositivo nuevo. No se
+crea una cuenta académica al registrar una identidad en la base de esta app.
+La API no incluye una contraseña maestra ni un bypass de la intranet.
 
-- Código y contraseña de intranet: [COMPLETAR SOLO EN APP STORE CONNECT].
-- Cuenta Google institucional y pasos para autorizar desde un dispositivo nuevo:
-  [COMPLETAR SOLO EN APP STORE CONNECT].
-- Contacto disponible durante la revisión: Carlos Daniel Ayala Ramos,
-  ca2022074266@virtual.upt.pe. Confirmar disponibilidad antes del envío.
-- Pasos para probar generación y validación del QR fuera del campus: [COMPLETAR].
-- QR de ejemplo y recursos del lector/punto de control, si se necesitan:
-  [ADJUNTAR SIN DATOS PERSONALES REALES].
+## QR y permisos
 
-No hay bypass de credenciales ni geocerca en release. Toda configuración de
-pruebas del servicio debe ser explícita, segura y explicada al revisor. Resolver
-con la institución la revisión desde fuera del campus antes del envío.
+El revisor puede generar el QR desde cualquier ubicación: esta versión no aplica
+geocerca ni consulta GPS. La identidad, cuenta activa, autorización, sesión,
+vigencia y uso único continúan verificándose. Si se necesita probar la lectura,
+adjuntar los pasos y recursos del verificador autorizado [COMPLETAR].
+Face ID/Touch ID es opcional; la app solo recibe el resultado del sistema.
 
-## Permisos y eliminación
+## Privacidad y eliminación
 
-La ubicación se solicita para generar y renovar el QR en línea con su pantalla
-abierta y la app en primer plano. Negarla permite consultar identidad, historial
-y avisos. Un QR offline previamente preparado se calcula sin GPS.
+La política y soporte son accesibles antes y después de iniciar sesión:
+https://ingresoupt-estudiante.fottuto.men/privacidad
+https://ingresoupt-estudiante.fottuto.men/soporte
 
-El bloqueo biométrico es opcional y usa LocalAuthentication. La app solo recibe
-el resultado del sistema; permite código del teléfono y cerrar sesión para volver
-a autenticarse con las credenciales institucionales.
+Cuenta y ayuda → Eliminar mi cuenta abre directamente:
+https://ingresoupt-estudiante.fottuto.men/eliminar-cuenta
 
-El aviso y la política están disponibles antes y después de iniciar sesión.
-Cuenta y ayuda → Eliminar mi cuenta abre la página específica de eliminación:
-https://ingreso-upt.fottuto.men/eliminar-cuenta.
-Verificar el proceso real antes del envío: el inicio devuelve actualmente
-HTTP 503 por `RESTRICCIONES_NO_CONFIGURADAS` en la API desplegada.
+La persona verifica código, contraseña y CAPTCHA de intranet, revisa su cuenta
+y confirma ELIMINAR. Se elimina la cuenta y sus datos asociados de la base
+operativa; no se elimina la matrícula ni la cuenta académica externa. Retención
+máxima de registros y respaldos: 30 días. Una restricción institucional se
+conserva separada y seudonimizada por como máximo ese plazo, según la política.
 
-La eliminación de cuentas exclusivas de estudiante requiere verificar el Google
-Workspace ya vinculado y confirmar expresamente el borrado. Se aplica a la base
-operativa en ese momento y muestra un comprobante; los registros temporales y
-respaldos tienen un plazo máximo de 30 días. Responsable: Carlos Daniel Ayala
-Ramos, ca2022074266@virtual.upt.pe. Verificar en el despliegue final la política
-de respaldos. Cerrar sesión no sustituye la eliminación de la cuenta.
-
-La política también informa que una restricción institucional de ingreso se
-conserva por separado, con referencia HMAC sin datos legibles de identidad, por
-máximo 30 días. Esto no impide eliminar la cuenta; impide que un registro
-automático posterior restablezca el ingreso durante la restricción.
+Antes del envío: completar una prueba real de acceso y de eliminación con una
+cuenta desechable, verificar los respaldos y probar el binario en dispositivos Apple.

@@ -13,7 +13,7 @@ from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA_TYPES = {
-    "Name", "EmailAddress", "UserID", "DeviceID", "PreciseLocation",
+    "Name", "EmailAddress", "UserID", "DeviceID",
     "PhotosorVideos", "OtherDataTypes",
 }
 

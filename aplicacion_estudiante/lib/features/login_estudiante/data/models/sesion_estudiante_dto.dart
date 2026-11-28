@@ -12,7 +12,7 @@ final class UsuarioDto {
     return UsuarioDto(
       id: json['id']! as int,
       codigoInstitucional: json['codigo_institucional']! as String,
-      correoInstitucional: json['correo_institucional']! as String,
+      correoInstitucional: json['correo_institucional'] as String? ?? '',
       nombres: json['nombres']! as String,
       apellidos: json['apellidos']! as String,
       roles: (json['roles']! as List<Object?>).cast<String>(),

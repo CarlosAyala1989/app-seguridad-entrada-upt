@@ -3,6 +3,6 @@ final class ApiConfig {
 
   static const String baseUrl = String.fromEnvironment(
     'URL_API_UPT',
-    defaultValue: 'https://api-moviles.fottuto.men/api',
+    defaultValue: 'https://api-sin-google.fottuto.men/api',
   );
 }

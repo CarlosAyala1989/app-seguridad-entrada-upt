@@ -71,7 +71,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(
         abiertas.single.toString(),
-        'https://ingreso-upt.fottuto.men/eliminar-cuenta',
+        'https://ingresoupt-estudiante.fottuto.men/eliminar-cuenta',
       );
       expect(abiertas.single.query, isEmpty);
       // Abrir la página no se presenta como una cuenta ya eliminada.

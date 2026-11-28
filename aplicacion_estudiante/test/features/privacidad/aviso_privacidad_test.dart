@@ -47,7 +47,13 @@ void main() {
       findsOneWidget,
     );
     for (final seccion in avisoPrivacidadVigente.secciones) {
-      await tester.scrollUntilVisible(find.text(seccion.titulo), 200);
+      await tester.scrollUntilVisible(
+        find.text(seccion.titulo),
+        100,
+        continuous: true,
+        maxScrolls: 100,
+      );
+      await tester.pumpAndSettle();
       expect(find.text(seccion.titulo), findsOneWidget);
     }
   });

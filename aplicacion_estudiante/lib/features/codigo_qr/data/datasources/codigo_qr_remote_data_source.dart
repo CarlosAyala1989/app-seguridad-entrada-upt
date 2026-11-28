@@ -5,7 +5,7 @@ import '../../../ubicacion/domain/entities/ubicacion_dispositivo.dart';
 import '../models/codigo_qr_dto.dart';
 
 abstract interface class CodigoQrRemoteDataSource {
-  Future<CodigoQrDto> generar(UbicacionDispositivo ubicacion);
+  Future<CodigoQrDto> generar(UbicacionDispositivo? ubicacion);
 
   Future<void> revocarActual();
 }
@@ -21,11 +21,11 @@ final class CodigoQrRemoteDataSourceImpl implements CodigoQrRemoteDataSource {
   final SessionTokenProvider _sessionTokenProvider;
 
   @override
-  Future<CodigoQrDto> generar(UbicacionDispositivo ubicacion) async {
+  Future<CodigoQrDto> generar(UbicacionDispositivo? ubicacion) async {
     final response = await _httpGateway.post(
       '/codigos-qr',
       headers: await _autorizacion(),
-      body: {'ubicacion': ubicacionToJson(ubicacion)},
+      body: {if (ubicacion != null) 'ubicacion': ubicacionToJson(ubicacion)},
     );
     _comprobar(response);
     final datos = response.body?['datos'];

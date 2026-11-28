@@ -5,7 +5,7 @@
 	<key>NSFaceIDUsageDescription</key>
 	<string>Si activas el bloqueo biométrico, Face ID te permite desbloquear tu identidad digital UPT. La app solo recibe el resultado de la verificación y no accede a tu rostro.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>Al generar y renovar tu QR de ingreso, la app envía tu ubicación precisa al servicio de identidad para comprobar que estás en una zona autorizada del campus UPT. Solo se consulta con esta pantalla abierta y la app en primer plano.</string>
+	<string>Esta versión no necesita tu ubicación para generar ni utilizar tus códigos QR de identidad digital.</string>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleLocalizations</key>

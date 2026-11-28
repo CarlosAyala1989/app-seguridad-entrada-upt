@@ -30,10 +30,16 @@ final class VerificacionIntranetDto {
     required this.verificacionIntranetId,
     required this.verificacionExpiraEn,
     this.escuelaProfesional,
+    this.sesion,
   });
 
   factory VerificacionIntranetDto.fromJson(Map<String, Object?> json) {
     return VerificacionIntranetDto(
+      sesion: json['sesion'] == null
+          ? null
+          : SesionEstudianteDto.fromJson(
+              json['sesion']! as Map<String, Object?>,
+            ),
       codigo: json['codigo']! as String,
       nombreApellidos: json['nombre_apellidos']! as String,
       verificacionIntranetId: json['verificacion_intranet_id']! as String,
@@ -47,6 +53,7 @@ final class VerificacionIntranetDto {
   static String? _textoOpcional(Object? valor) =>
       valor is String && valor.trim().isNotEmpty ? valor.trim() : null;
 
+  final SesionEstudianteDto? sesion;
   final String codigo;
   final String nombreApellidos;
   final String verificacionIntranetId;

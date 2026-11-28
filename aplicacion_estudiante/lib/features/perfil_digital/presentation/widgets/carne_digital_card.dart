@@ -100,10 +100,11 @@ class CarneDigitalCard extends StatelessWidget {
                         etiqueta: AppStrings.school,
                         valor: perfil.escuela,
                       ),
-                      _DatoCarne(
-                        etiqueta: AppStrings.email,
-                        valor: perfil.correoInstitucional,
-                      ),
+                      if (perfil.correoInstitucional.isNotEmpty)
+                        _DatoCarne(
+                          etiqueta: AppStrings.email,
+                          valor: perfil.correoInstitucional,
+                        ),
                     ],
                   ),
                 ),

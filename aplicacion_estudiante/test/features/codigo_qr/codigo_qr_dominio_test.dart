@@ -44,7 +44,7 @@ final class _Repositorio implements CodigoQrRepository {
   int revocaciones = 0;
 
   @override
-  Future<CodigoQr> generar(UbicacionDispositivo ubicacion) async {
+  Future<CodigoQr> generar(UbicacionDispositivo? ubicacion) async {
     ubicacionRecibida = ubicacion;
     return _codigo();
   }
@@ -73,9 +73,25 @@ void main() {
   });
 
   group('GenerarCodigoQrUseCase', () {
+    test(
+      'la variante global genera sin consultar GPS aunque el permiso esté denegado',
+      () async {
+        final repo = _Repositorio();
+        final generar = GenerarCodigoQrUseCase(
+          obtenerUbicacion: ObtenerUbicacionConfiableUseCase(
+            _Ubicacion(falla: const PermisoUbicacionDenegadoFailure()),
+          ),
+          repository: repo,
+        );
+        expect((await generar()).contenido, 'token-opaco');
+        expect(repo.ubicacionRecibida, isNull);
+      },
+    );
+
     test('envía la ubicación obtenida al pedir el código', () async {
       final repo = _Repositorio();
       final generar = GenerarCodigoQrUseCase(
+        sinUbicacion: false,
         obtenerUbicacion: ObtenerUbicacionConfiableUseCase(
           _Ubicacion(),
           ahora: () => _ahora,
@@ -92,6 +108,7 @@ void main() {
     test('si falla la ubicación no llama a la API', () async {
       final repo = _Repositorio();
       final generar = GenerarCodigoQrUseCase(
+        sinUbicacion: false,
         obtenerUbicacion: ObtenerUbicacionConfiableUseCase(
           _Ubicacion(falla: const PermisoUbicacionDenegadoFailure()),
         ),

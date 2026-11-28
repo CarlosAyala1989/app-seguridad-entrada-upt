@@ -13,9 +13,11 @@ class CodigoQrPage extends StatefulWidget {
     required this.viewModel,
     this.onVerAvisoPrivacidad,
     this.iniciarSinConexion = false,
+    this.ubicacionRequerida = false,
   });
 
   final CodigoQrViewModel viewModel;
+  final bool ubicacionRequerida;
 
   /// Abre directamente el QR sin conexión (p. ej. desde el carné cuando no
   /// hay internet), sin pedir ubicación.
@@ -68,7 +70,7 @@ class _CodigoQrPageState extends State<CodigoQrPage>
       await widget.viewModel.generarSinConexion();
       return;
     }
-    if (!_ubicacionExplicada) {
+    if (widget.ubicacionRequerida && !_ubicacionExplicada) {
       final continuar = await confirmarUsoUbicacion(
         context,
         onVerAvisoPrivacidad: widget.onVerAvisoPrivacidad,

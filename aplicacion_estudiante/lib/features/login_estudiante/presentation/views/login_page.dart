@@ -161,8 +161,10 @@ class _LoginPageState extends State<LoginPage> {
           subtitulo: AppStrings.loginSubtitle,
         ),
         const SizedBox(height: 24),
-        const IndicadorPasoLogin(paso: 1, descripcion: AppStrings.loginStep1),
-        const SizedBox(height: 24),
+        if (!widget.viewModel.soloIntranet) ...[
+          const IndicadorPasoLogin(paso: 1, descripcion: AppStrings.loginStep1),
+          const SizedBox(height: 24),
+        ],
         if (state is LoginErrorState) ...[
           MensajeErrorLogin(mensaje: state.mensaje),
           const SizedBox(height: 16),
