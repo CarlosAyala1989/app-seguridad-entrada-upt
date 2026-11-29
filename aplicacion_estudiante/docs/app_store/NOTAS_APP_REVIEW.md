@@ -1,51 +1,17 @@
-# Notas de revisión: variante intranet
+# Notas para App Review
 
-Completar las credenciales únicamente en App Store Connect; no guardarlas en Git.
+Copiar el siguiente bloque en el campo Notas de App Review. Introducir usuario, contraseña y teléfono del contacto en sus campos privados de App Store Connect.
 
-Identidad UPT Estudiante muestra la identidad institucional, permite presentar
-un QR temporal, consultar historial y recibir avisos de acceso. Esta versión
-requiere solamente una cuenta académica de intranet UPT existente. No utiliza
-Google para registro, acceso ni eliminación. No hay compras, anuncios ni tracking.
+```text
+IngresoUPT es una aplicación de identidad digital para estudiantes de la Universidad Privada de Tacna. Requiere una cuenta educativa de intranet existente. Las credenciales de revisión se facilitan en los campos privados de inicio de sesión de App Review.
 
-## Acceso de prueba
+Para iniciar sesión, pulsa Iniciar sesión, introduce el código universitario y la contraseña de intranet, escribe los números del CAPTCHA y pulsa Verificar. Puedes solicitar un CAPTCHA nuevo desde el formulario.
 
-- Usuario: [CÓDIGO DE UNA CUENTA REAL DE INTRANET HABILITADA PARA REVISIÓN].
-- Contraseña: [COMPLETAR EN APP STORE CONNECT].
-- CAPTCHA: introducir los números que muestra el formulario y pulsar Verificar.
-- Contacto: Carlos Daniel Ayala Ramos, ca2022074266@virtual.upt.pe.
+Después del acceso puedes consultar la identidad digital, generar un QR temporal, preparar el QR sin conexión, consultar el historial y leer los avisos de seguridad. El QR sin conexión requiere vincular previamente el teléfono con internet. La lectura del QR corresponde al personal autorizado de los puntos de control; no es necesario desplazarse al campus para revisar su generación.
 
-La cuenta de revisión debe poder autenticarse desde un dispositivo nuevo. No se
-crea una cuenta académica al registrar una identidad en la base de esta app.
-La API no incluye una contraseña maestra ni un bypass de la intranet.
+Esta versión no utiliza Google para iniciar sesión y no solicita ubicación GPS. El bloqueo con Face ID o Touch ID es opcional. No hay compras, suscripciones, anuncios ni seguimiento publicitario.
 
-## QR y permisos
+La privacidad y el soporte son accesibles antes y después de iniciar sesión. Cuenta y ayuda > Eliminar mi cuenta abre directamente https://ingresoupt-estudiante.fottuto.men/eliminar-cuenta. El titular verifica su intranet y confirma ELIMINAR. El acceso se revoca inmediatamente y el borrado completo de la base operativa se programa para 30 días después. El portal muestra la fecha y permite consultar el resultado. No se elimina la matrícula ni la intranet académica.
 
-El revisor puede generar el QR desde cualquier ubicación: esta versión no aplica
-geocerca ni consulta GPS. La identidad, cuenta activa, autorización, sesión,
-vigencia y uso único continúan verificándose. Si se necesita probar la lectura,
-adjuntar los pasos y recursos del verificador autorizado [COMPLETAR].
-Face ID/Touch ID es opcional; la app solo recibe el resultado del sistema.
-
-## Privacidad y eliminación
-
-La política y soporte son accesibles antes y después de iniciar sesión:
-https://ingresoupt-estudiante.fottuto.men/privacidad
-https://ingresoupt-estudiante.fottuto.men/soporte
-
-Cuenta y ayuda → Eliminar mi cuenta abre directamente:
-https://ingresoupt-estudiante.fottuto.men/eliminar-cuenta
-
-La persona verifica código, contraseña y CAPTCHA de intranet, revisa su cuenta
-y confirma ELIMINAR. Se revocan de inmediato el acceso, las sesiones, los dispositivos
-y los QR. El borrado completo de la base operativa se programa para 30 días después.
-El portal muestra la fecha y permite consultar PROGRAMADA o COMPLETADA. No queda
-una referencia de bloqueo tras el borrado. La matrícula y la intranet son servicios
-independientes. Registros y respaldos externos: máximo 30 días según la política.
-
-Se requiere una cuenta educativa existente, supuesto de la excepción de la regla
-4.8. El responsable confirmó cuenta de revisión y autorización UPT el 29/11/2026.
-Conservar el respaldo de la autorización para Apple y completar usuario y
-contraseña solo en los campos privados de App Store Connect.
-
-Antes del envío: completar una prueba real de acceso y de eliminación con una
-cuenta desechable, verificar los respaldos y probar el binario en dispositivos Apple.
+Contacto: Carlos Daniel Ayala Ramos, ca2022074266@virtual.upt.pe.
+```

@@ -164,7 +164,7 @@ final class AppStrings {
       'Cerrar sesión o desinstalar la app solo retira el acceso desde este '
       'teléfono; no elimina la cuenta del servicio.';
   static const pageUnavailable =
-      'Esta página aún no está disponible. Inténtalo más tarde.';
+      'No se pudo abrir el enlace. Vuelve a intentarlo o contacta con soporte.';
   static const pageOpenError =
       'No se pudo abrir la página. Verifica tu conexión e inténtalo otra vez.';
   static const historyTitle = 'Mi historial de ingresos';

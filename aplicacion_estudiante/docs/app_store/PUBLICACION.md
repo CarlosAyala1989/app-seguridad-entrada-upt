@@ -12,6 +12,9 @@ activo y no abre su navegador ni monta sus rutas en la API de producción.
 - Eliminación: `https://ingresoupt-estudiante.fottuto.men/eliminar-cuenta`.
 
 Los valores están en `config/app_store.json` y como valores predeterminados.
+La ficha en español lista para copiar está en [FICHA_APP_STORE.md](FICHA_APP_STORE.md)
+y en `config/ficha_app_store.es-ES.json`; las credenciales van solo en los campos
+privados de App Store Connect.
 La API se despliega desde `CarlosAyala1989/proyecto-moviles-entrada-upt`, rama
 `aplicacion-sin-google`, Build Path `/api-backend-entrada-upt`, Dockerfile
 `Dockerfile`, puerto 3000. El portal se despliega desde este repositorio y rama,
