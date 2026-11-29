@@ -12,6 +12,7 @@ Comprobaciones del 27 y 28/11/2026, exclusivamente en esta rama.
 | Fuente y configuración de App Store | Verificación local correcta. |
 | Dockerfile de API y portal | Ambas imágenes construidas. |
 | Arranque de ambos contenedores | Saludables; healthchecks HTTP 200. |
+| Portal sin Environment adicional | Dockerfile con dominios públicos predeterminados; saludable y `/salud`, `/privacidad`, `/soporte` HTTP 200. |
 | API de la imagen | Autenticación INTRANET, geocerca desactivada, rutas Google HTTP 404. |
 | Intranet real desde la imagen API | CAPTCHA PNG obtenido, HTTP 200. |
 | Portal desde la imagen | Privacidad, soporte y eliminación HTTP 200; formulario y CAPTCHA visibles en HTML, sin Google. |

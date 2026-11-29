@@ -1,6 +1,9 @@
 FROM node:24-alpine
 ENV NODE_ENV=production
 ENV PORT=3000
+# Dominios públicos de esta variante; Dokploy puede sobrescribirlos en Environment.
+ENV SITIO_PUBLICO_URL=https://ingresoupt-estudiante.fottuto.men
+ENV API_BASE_URL=https://api-sin-google.fottuto.men/api
 WORKDIR /app
 COPY --chown=node:node package.json ./
 COPY --chown=node:node src ./src

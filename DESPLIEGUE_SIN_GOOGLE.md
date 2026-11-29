@@ -32,7 +32,9 @@ Incluye la base exclusiva `respaldoseguridad`, claves persistentes nuevas y los
 datos del administrador inicial. Conservar las mismas claves entre despliegues.
 El administrador es de la API; no es una cuenta académica de intranet.
 
-Para el portal, copiar `portal-privacidad-upt/.env.example` a Environment:
+El portal incluye los dominios de esta variante en su Dockerfile y puede
+arrancar sin variables adicionales. Para sobrescribirlos, copiar
+`portal-privacidad-upt/.env.example` a Environment:
 
 ```dotenv
 NODE_ENV=production

@@ -20,7 +20,9 @@ Crear otra Application, conservando la de main:
 | Puerto del dominio | 3000 |
 | Dominio HTTPS | ingresoupt-estudiante.fottuto.men |
 
-Pegar en Environment:
+El Dockerfile ya incluye los dominios públicos de esta variante, `NODE_ENV` y
+`PORT`. El portal puede arrancar sin variables adicionales en Dokploy. Para
+cambiar los valores o personalizar los datos publicados, pegar en Environment:
 
 ```dotenv
 NODE_ENV=production
