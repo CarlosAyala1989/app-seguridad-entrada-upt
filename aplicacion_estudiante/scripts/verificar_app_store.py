@@ -16,11 +16,31 @@ DATA_TYPES = {
     "Name", "EmailAddress", "UserID", "DeviceID",
     "PhotosorVideos", "OtherDataTypes",
 }
+MIN_IOS = (13, 0)
+# SDKs de esta app incluidos en la lista de Apple. Solo se exigen los del lockfile.
+SDKS_CON_MANIFIESTO = (
+    "geolocator_apple", "url_launcher_ios", "package_info_plus", "path_provider_foundation",
+)
 
 
 def read_plist(path):
     with path.open("rb") as stream:
         return plistlib.load(stream)
+
+
+def version_os(value):
+    if not isinstance(value, str) or not re.fullmatch(r"\d+(?:\.\d+){1,2}", value):
+        return (0, 0)
+    return tuple(int(part) for part in value.split("."))
+
+
+def bundle_id_fuente():
+    project = (ROOT / "ios/Runner.xcodeproj/project.pbxproj").read_text()
+    identifiers = set(re.findall(r"PRODUCT_BUNDLE_IDENTIFIER = ([^;\s]+);", project))
+    identifiers = {value for value in identifiers if not value.endswith(".RunnerTests")}
+    if len(identifiers) != 1:
+        raise ValueError("Runner debe usar el mismo Bundle ID en Debug, Profile y Release.")
+    return identifiers.pop()
 
 
 def check_source(errors):
@@ -51,6 +71,12 @@ def check_source(errors):
             errors.append("Declaración de datos incompatible con el uso institucional documentado.")
 
     project = (ROOT / "ios/Runner.xcodeproj/project.pbxproj").read_text()
+    targets = re.findall(r"IPHONEOS_DEPLOYMENT_TARGET = ([\d.]+);", project)
+    framework = read_plist(ROOT / "ios/Flutter/AppFrameworkInfo.plist")
+    if (not targets or any(version_os(value) < MIN_IOS for value in targets)
+            or version_os(framework.get("MinimumOSVersion")) < MIN_IOS):
+        errors.append("La app y App.framework deben tener iOS 13.0 o posterior como mínimo.")
+    bundle_id_fuente()
     resources = project.split("97C146EC1CF9000F007C117D /* Resources */ = {", 1)[1].split("};", 1)[0]
     if "PrivacyInfo.xcprivacy in Resources" not in resources:
         errors.append("El manifiesto no está incluido en los recursos de Runner.")
@@ -135,13 +161,30 @@ def check_archive(path, errors):
         errors.append("El archivo debe compilarse con el SDK iOS 26 o posterior.")
     if int(info.get("DTXcode", "0")) < 2600:
         errors.append("El archivo debe compilarse con Xcode 26 o posterior.")
-    if "com.example." in info.get("CFBundleIdentifier", "com.example.missing"):
-        errors.append("El archivo conserva un Bundle ID de ejemplo.")
-    read_plist(path / "PrivacyInfo.xcprivacy")
-    for manifest in path.rglob("PrivacyInfo.xcprivacy"):
-        read_plist(manifest)
+    if version_os(info.get("MinimumOSVersion")) < MIN_IOS:
+        errors.append("El archivo debe tener iOS 13.0 o posterior como mínimo.")
+    if info.get("CFBundleSupportedPlatforms") != ["iPhoneOS"]:
+        errors.append("El archivo debe ser de dispositivo iPhoneOS, no de simulador.")
+    if info.get("CFBundleIdentifier") != bundle_id_fuente():
+        errors.append("El Bundle ID del archivo no coincide con el proyecto revisado.")
+    privacy = read_plist(path / "PrivacyInfo.xcprivacy")
+    if privacy != read_plist(ROOT / "ios/Runner/PrivacyInfo.xcprivacy"):
+        errors.append("El archivo no contiene el manifiesto vigente de la app; recompila esta rama.")
+    manifests = list(path.rglob("PrivacyInfo.xcprivacy"))
+    for manifest in manifests:
+        value = read_plist(manifest)
+        for api in value.get("NSPrivacyAccessedAPITypes", []):
+            reasons = api.get("NSPrivacyAccessedAPITypeReasons")
+            if not (isinstance(reasons, list) and reasons
+                    and all(isinstance(reason, str) and reason.strip() for reason in reasons)):
+                errors.append(f"Faltan razones de uso de API en {manifest.relative_to(path)}.")
     if not list(path.glob("Frameworks/Flutter.framework/**/PrivacyInfo.xcprivacy")):
         errors.append("No se encontró el manifiesto de Flutter en el archivo; revisar el SDK y sus recursos.")
+    lockfile = (ROOT / "pubspec.lock").read_text()
+    for sdk in SDKS_CON_MANIFIESTO:
+        if (re.search(rf"^  {re.escape(sdk)}:$", lockfile, re.MULTILINE)
+                and not any(sdk in str(manifest.relative_to(path)) for manifest in manifests)):
+            errors.append(f"No se encontró el manifiesto de {sdk} en el archivo de distribución.")
 
 
 def main():

@@ -42,3 +42,14 @@ completar acceso y eliminación con una cuenta real desechable, probar en Safari
 iPhone/iPad y TestFlight, y completar firma/metadatos. Los dominios nuevos deben
 configurarse en aplicaciones Dokploy independientes que desplieguen esta rama.
 La retención de respaldos y logs externos se configura en el proveedor.
+
+## Actualización 29/11/2026
+
+- API: 167 pruebas en MySQL 8.4 aislado; migración 018 y cola persistente.
+- App: 195 pruebas con configuración App Store y análisis sin incidencias.
+- Portal: 6 pruebas con estado PROGRAMADA, fecha y comprobante de hasta 31 días.
+- Filtro del archivo iOS: 7 pruebas de metadatos/manifiestos; archivo firmado pendiente.
+- La fecha de borrado se adelanta solo en datos ficticios, nunca en producción.
+
+La confirmación ahora revoca acceso y programa el borrado a 30 días. La evidencia
+histórica de arriba corresponde al comportamiento anterior de borrado inmediato.

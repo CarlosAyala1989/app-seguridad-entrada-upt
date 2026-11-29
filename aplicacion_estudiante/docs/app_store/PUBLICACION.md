@@ -33,12 +33,15 @@ El código heredado de ubicación permanece fuera del flujo activo. La descripci
 When In Use se conserva por compatibilidad con ese módulo, que no se invoca.
 El manifiesto de esta variante no declara recopilación de ubicación precisa.
 
-El aviso 1.3 y las páginas públicas explican intranet, ausencia de GPS, responsable,
+El aviso 1.4 y las páginas públicas explican intranet, ausencia de GPS, responsable,
 retención de 30 días y eliminación. Cuenta y ayuda está disponible antes y después
 del acceso; enlaza directamente a la eliminación. La web vuelve a verificar la
-intranet y exige confirmación ELIMINAR. El borrado es transaccional y revoca
-sesiones, dispositivos y QR. Una restricción institucional se mantiene separada,
-seudonimizada, durante como máximo 30 días, por indicación del responsable.
+intranet y exige confirmación ELIMINAR. La confirmación revoca inmediatamente
+sesiones, dispositivos y QR; deja la cuenta inactiva y programa el borrado completo
+de la base operativa para 30 días después. El portal muestra la fecha y permite
+consultar PROGRAMADA o COMPLETADA. No queda una referencia de bloqueo tras el
+borrado. La cola SQL sobrevive a reinicios y se procesa al arrancar y cada minuto.
+El comprobante sin identidad caduca un día después de la fecha programada.
 
 Se mantienen ATS/HTTPS, bloqueo biométrico opcional, limpieza al cerrar sesión,
 permisos mínimos y manifiestos de privacidad. La política de respaldos y logs
@@ -81,6 +84,10 @@ se tratan. Sin tracking publicitario ni ubicación. El manifiesto no completa el
 formulario de privacidad por sí mismo. No declarar accesibilidad sin comprobarla;
 el CAPTCHA institucional actual requiere visión.
 
-Todavía hace falta el despliegue de esta rama, una prueba completa con intranet
-real y la validación iOS/firma/metadatos. Estas comprobaciones no garantizan la
-aprobación de App Review. [Requisitos de eliminación](https://developer.apple.com/help/app-review/guideline-reference/5-1-1-account-deletion).
+La revisión del 29/11/2026 y sus pendientes están en
+[AUDITORIA_APP_STORE.md](AUDITORIA_APP_STORE.md). Se comprobaron los dominios y el
+CAPTCHA publicados. El responsable confirmó cuenta de revisión y autorización UPT.
+Completar una prueba de esa cuenta desde el binario iOS, firma, manifiestos y
+metadatos de App Store Connect. Los 30 días son una decisión operativa, no una
+obligación legal atribuida a la UPT ni una aprobación previa de Apple.
+[Guía de eliminación y plazos](https://developer.apple.com/help/app-review/guideline-reference/5-1-1-account-deletion/).

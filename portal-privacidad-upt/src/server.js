@@ -10,7 +10,13 @@ const patronCookie = /^([a-f0-9-]{36})\.([A-Za-z0-9_-]{43})$/;
 
 export function crearServidor({ config = cargarConfiguracion(), solicitar = fetch } = {}) {
   const nombreCookie = config.produccion ? '__Host-upt-eliminacion' : 'upt-eliminacion';
-  const cookie = (valor, borrar = false) => `${nombreCookie}=${valor}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${borrar ? 0 : 600}${config.produccion ? '; Secure' : ''}`;
+  const cookie = (valor, borrar = false, segundos = 600) => `${nombreCookie}=${valor}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${borrar ? 0 : segundos}${config.produccion ? '; Secure' : ''}`;
+  const cookieComprobante = (credencial, resultado) => {
+    const fecha = Date.parse(resultado.programada_para);
+    if (!Number.isFinite(fecha)) throw new Error('La fecha de eliminación no es válida.');
+    const segundos = Math.min(31 * 86400, Math.max(600, Math.ceil((fecha - Date.now()) / 1000) + 86400));
+    return cookie(`${credencial.id}.${credencial.verificador}`, false, segundos);
+  };
   const leerCredencial = (req) => {
     const entrada = (req.headers.cookie || '').split(';').map((parte) => parte.trim()).find((parte) => parte.startsWith(`${nombreCookie}=`));
     const coincidencia = entrada?.slice(nombreCookie.length + 1).match(patronCookie);
@@ -70,13 +76,16 @@ export function crearServidor({ config = cargarConfiguracion(), solicitar = fetc
         let estado;
         let mensaje;
         if (credencial) {
-          try { estado = await api('estado', credencial); } catch (error) {
+          try {
+            estado = await api('estado', credencial);
+            if (estado.estado === 'PROGRAMADA') res.setHeader('Set-Cookie', cookieComprobante(credencial, estado));
+          } catch (error) {
             if (error.estado === 410) res.setHeader('Set-Cookie', cookie('', true));
             mensaje = error.estado && error.estado < 500 ? error.message : 'No pudimos consultar el servicio. Vuelve a cargar esta página antes de iniciar otro proceso.';
           }
         }
         let captcha;
-        if (!estado || !['LISTA', 'COMPLETADA'].includes(estado.estado)) {
+        if (!estado || !['LISTA', 'PROGRAMADA', 'COMPLETADA'].includes(estado.estado)) {
           try { captcha = await api('intranet/captcha', {}, 45_000); }
           catch { mensaje = 'No pudimos cargar el CAPTCHA de la intranet. Vuelve a consultar para reintentar.'; }
         }
@@ -109,8 +118,8 @@ export function crearServidor({ config = cargarConfiguracion(), solicitar = fetc
       }
       if (!credencial) return enviar(res, fallo(config, 'La verificación venció. Inicia de nuevo para confirmar tu cuenta.', 410));
       if (datos.get('confirmacion') !== 'ELIMINAR' || datos.get('entiendo') !== 'si') return enviar(res, fallo(config, 'Marca la confirmación y escribe ELIMINAR exactamente.', 400));
-      await api('confirmar', { ...credencial, confirmacion: 'ELIMINAR' });
-      return redirigir(res, '/eliminar-cuenta');
+      const resultado = await api('confirmar', { ...credencial, confirmacion: 'ELIMINAR' });
+      return redirigir(res, '/eliminar-cuenta', resultado.estado === 'PROGRAMADA' ? cookieComprobante(credencial, resultado) : undefined);
     } catch (error) {
       // No registrar URL, cookies, cuerpo, correo ni respuestas del proveedor.
       if (error.estado && error.estado < 500) return enviar(res, fallo(config, error.message, error.estado));

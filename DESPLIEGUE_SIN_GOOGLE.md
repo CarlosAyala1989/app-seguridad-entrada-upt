@@ -51,7 +51,7 @@ no recibe claves de servidor ni credenciales de base de datos.
 
 ## Base y comportamiento
 
-La base remota ya tiene 17 migraciones, 5 roles, 8 configuraciones, un
+El arranque de esta versión aplica 18 migraciones, 5 roles, 8 configuraciones, un
 administrador inicial y el agrupador GLOBAL. No contiene estudiantes de ejemplo:
 se crean después de autenticar correctamente con la intranet real. El arranque
 es idempotente y conserva el administrador existente. Producción rechaza una
@@ -66,7 +66,7 @@ La aplicación de seguridad no se modificó.
 ## App Store
 
 La app de estudiante ya usa los dominios nuevos en `config/app_store.json` y como
-valores predeterminados. Versión 1.0.0+2; política y aviso 1.3. Conserva privacidad,
+valores predeterminados. Versión 1.0.0+2; política y aviso 1.4. Conserva privacidad,
 soporte, borrado con intranet y confirmación, almacenamiento seguro y retención
 acordada. Ver [publicación iOS](aplicacion_estudiante/docs/app_store/PUBLICACION.md).
 
@@ -77,3 +77,13 @@ borrado reales, firma, TestFlight y metadatos antes del envío. Mantener en el
 proveedor el máximo de 30 días para respaldos y logs.
 
 Resultados de comprobación: [validación](portal-privacidad-upt/VALIDACION.md).
+
+## Actualización de borrado a 30 días — 29/11/2026
+
+La migración 018 crea una cola SQL persistente. Confirmar revoca el acceso y
+programa el borrado completo de la base operativa para 30 días después. La tarea
+se ejecuta al arrancar y cada minuto. No se retiene un bloqueo después del borrado.
+El portal conserva un comprobante hasta un día después de la fecha prevista.
+No hay nuevas variables de entorno. API y portal conservan sus Dockerfiles.
+Desplegar primero la API y comprobar `eliminacion_cuenta_plazo_dias: 30` en `/api`;
+después desplegar el portal. Ver la [auditoría Apple](aplicacion_estudiante/docs/app_store/AUDITORIA_APP_STORE.md).

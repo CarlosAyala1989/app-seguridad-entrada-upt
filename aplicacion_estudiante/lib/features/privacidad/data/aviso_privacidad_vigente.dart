@@ -5,8 +5,8 @@ import '../domain/entities/aviso_privacidad.dart';
 /// Describe solo lo que la app y la API hacen hoy; si el equipo cambia qué
 /// datos se guardan o cuánto tiempo, este texto debe actualizarse.
 final avisoPrivacidadVigente = AvisoPrivacidad(
-  version: '1.3',
-  vigenteDesde: DateTime(2026, 11, 27),
+  version: '1.4',
+  vigenteDesde: DateTime(2026, 11, 29),
   secciones: const [
     SeccionAviso(
       titulo: 'Quién trata tus datos',
@@ -100,29 +100,35 @@ final avisoPrivacidadVigente = AvisoPrivacidad(
             'intentos de autenticación y auditorías vinculados a estudiantes '
             'se depuran al superar los 30 días. La identidad y las '
             'vinculaciones necesarias para mantener tu cuenta se conservan '
-            'mientras exista. Las verificaciones de eliminación caducan '
-            'en 10 minutos.',
-        'Al confirmar la eliminación se borran la cuenta y sus datos '
-            'asociados de la base operativa. Los respaldos externos, si se '
+            'mientras exista. La verificación para confirmar la eliminación '
+            'caduca en 10 minutos. La solicitud confirmada se conserva hasta '
+            'su ejecución; el comprobante de estado está disponible hasta '
+            'un día después de la fecha programada y luego se retira.',
+        'Al confirmar la solicitud se revocan inmediatamente el acceso, las '
+            'sesiones, los dispositivos y los códigos QR. La cuenta queda '
+            'inactiva y el borrado completo de sus datos de la base operativa '
+            'se programa para 30 días después. El portal muestra la fecha '
+            'y permite consultar el resultado. Volver a verificar no '
+            'cancela ni prorroga una solicitud confirmada.',
+        'Los respaldos externos, si se '
             'mantienen, tienen un plazo máximo de 30 días y no deben '
             'reactivar cuentas eliminadas. Consulta el procedimiento en la '
             'política de privacidad en línea. El '
             'borrado de esta cuenta no equivale a solicitar la baja de tu '
             'matrícula ni de tu cuenta académica.',
-        'Si existe una restricción institucional de ingreso, se conserva '
-            'separada durante un máximo de 30 días, o hasta su vencimiento '
-            'anterior. Solo se guarda una referencia del código protegida con '
-            'una clave del servidor y su fecha de vencimiento, sin nombre, '
-            'correo ni fotografía, para impedir que un nuevo registro '
-            'restaure automáticamente el ingreso. Puedes consultar esta '
-            'restricción mediante el contacto de privacidad.',
+        'Durante la tramitación no puedes volver a registrar esta cuenta ni '
+            'obtener acceso con ella. Al completarse el borrado no se '
+            'conserva una referencia de bloqueo de la cuenta en este servicio. '
+            'El comprobante de finalización no contiene tu identidad. Los '
+            'controles de la universidad independientes de esta aplicación '
+            'no se eliminan mediante esta solicitud.',
       ],
     ),
     SeccionAviso(
       titulo: 'Tus derechos',
       parrafos: [
         'Conforme a la Ley N.° 29733, Ley de Protección de Datos Personales, '
-            'puedes solicitar a la UPT el acceso, la rectificación, la '
+            'puedes solicitar al responsable el acceso, la rectificación, la '
             'cancelación o la oposición al tratamiento de tus datos.',
         'Puedes escribir a ca2022074266@virtual.upt.pe y consultar la política publicada y el canal de soporte desde '
             '«Cuenta y ayuda», disponible antes y después de iniciar sesión. '

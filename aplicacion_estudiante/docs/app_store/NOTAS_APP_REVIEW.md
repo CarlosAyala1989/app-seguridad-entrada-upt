@@ -36,10 +36,16 @@ Cuenta y ayuda → Eliminar mi cuenta abre directamente:
 https://ingresoupt-estudiante.fottuto.men/eliminar-cuenta
 
 La persona verifica código, contraseña y CAPTCHA de intranet, revisa su cuenta
-y confirma ELIMINAR. Se elimina la cuenta y sus datos asociados de la base
-operativa; no se elimina la matrícula ni la cuenta académica externa. Retención
-máxima de registros y respaldos: 30 días. Una restricción institucional se
-conserva separada y seudonimizada por como máximo ese plazo, según la política.
+y confirma ELIMINAR. Se revocan de inmediato el acceso, las sesiones, los dispositivos
+y los QR. El borrado completo de la base operativa se programa para 30 días después.
+El portal muestra la fecha y permite consultar PROGRAMADA o COMPLETADA. No queda
+una referencia de bloqueo tras el borrado. La matrícula y la intranet son servicios
+independientes. Registros y respaldos externos: máximo 30 días según la política.
+
+Se requiere una cuenta educativa existente, supuesto de la excepción de la regla
+4.8. El responsable confirmó cuenta de revisión y autorización UPT el 29/11/2026.
+Conservar el respaldo de la autorización para Apple y completar usuario y
+contraseña solo en los campos privados de App Store Connect.
 
 Antes del envío: completar una prueba real de acceso y de eliminación con una
 cuenta desechable, verificar los respaldos y probar el binario en dispositivos Apple.

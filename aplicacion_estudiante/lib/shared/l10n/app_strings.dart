@@ -140,9 +140,12 @@ final class AppStrings {
       'El acceso requiere una cuenta de intranet académica de la UPT. '
       'La app registra tu identidad digital después de verificar tus credenciales.';
   static const loginDataNotice =
-      'Al verificar, envías tu código, contraseña y CAPTCHA al servicio de '
-      'identidad para validarlos con la intranet de la UPT. La app no guarda '
-      'tu contraseña. Al completar la verificación entrarás a tu identidad digital.';
+      'Al pulsar «Verificar», autorizas al servicio de identidad a '
+      'validar tu código, contraseña y CAPTCHA con la intranet de la UPT y a '
+      'consultar tu nombre, código y escuela para gestionar tu identidad digital. '
+      'Si aún no tienes una cuenta en esta app, se creará después de verificarte. '
+      'La contraseña solo se usa durante la comprobación y no se guarda. '
+      'Puedes eliminar la cuenta desde «Cuenta y ayuda».';
   static const permissionSettings = 'Gestionar permisos del teléfono';
   static const permissionSettingsHelp =
       'La biometría es opcional y se configura desde tu identidad digital. '
@@ -151,12 +154,13 @@ final class AppStrings {
       'Abre los ajustes de tu teléfono para gestionar los permisos de la app.';
   static const deleteAccount = 'Eliminar mi cuenta';
   static const deleteAccountHelp =
-      'Abre la página de eliminación de tu cuenta de identidad digital.';
+      'Borrado en 30 días, con revocación inmediata del acceso al confirmarlo.';
   static const deleteAccountExplanation =
-      'Continuar abre la página de la institución donde podrás confirmar '
-      'la eliminación de tu cuenta de esta aplicación y sus datos asociados. '
-      'Allí podrás consultar qué datos se conservan temporalmente, '
-      'con qué finalidad y durante cuánto tiempo.\n\n'
+      'Continuar abre la página de eliminación del servicio donde podrás confirmar '
+      'el borrado completo de tu cuenta y sus datos dentro de 30 días. '
+      'Al confirmar se revocan inmediatamente el acceso, las sesiones, los '
+      'dispositivos y los códigos QR. El portal muestra la fecha programada y '
+      'permite consultar cuándo se completa el proceso.\n\n'
       'Cerrar sesión o desinstalar la app solo retira el acceso desde este '
       'teléfono; no elimina la cuenta del servicio.';
   static const pageUnavailable =

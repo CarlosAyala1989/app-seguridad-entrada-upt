@@ -20,7 +20,7 @@ fi
 
 flutter pub get --enforce-lockfile
 flutter analyze
-flutter test
+flutter test --dart-define-from-file="$release_config"
 flutter build ipa --release --dart-define-from-file="$release_config" "$@"
 python3 scripts/verificar_app_store.py --config "$release_config" \
   --app build/ios/archive/Runner.xcarchive/Products/Applications/Runner.app

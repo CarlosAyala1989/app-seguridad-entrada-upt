@@ -10,6 +10,7 @@ let credencial;
 const llamadas = [];
 const id = 'b35ea0f5-764f-4f20-8de1-09d0db9eb644';
 const transaccion = '21714cc3-6d43-4242-84d1-a922960a0234';
+const programadaPara = new Date(Date.now() + 30 * 86400000).toISOString();
 const servidor = crearServidor({ config, solicitar: async (url, opciones) => {
   llamadas.push(url);
   assert.equal(opciones.redirect, 'error');
@@ -26,9 +27,9 @@ const servidor = crearServidor({ config, solicitar: async (url, opciones) => {
   }
   assert.equal(datos.id, credencial.id);
   assert.equal(datos.verificador, credencial.verificador);
-  if (url.endsWith('/confirmar')) { assert.equal(datos.confirmacion, 'ELIMINAR'); estado = 'COMPLETADA'; }
+  if (url.endsWith('/confirmar')) { assert.equal(datos.confirmacion, 'ELIMINAR'); estado = 'PROGRAMADA'; }
   if (url.endsWith('/cancelar')) estado = 'PENDIENTE';
-  return Response.json({ datos: { estado, ...(estado === 'LISTA' ? { cuenta: { nombre: '<script>alert(1)</script>', codigo: '2020000000', correo: null } } : {}) } });
+  return Response.json({ datos: { estado, ...(['PROGRAMADA', 'COMPLETADA'].includes(estado) ? { programada_para: programadaPara } : {}), ...(estado === 'LISTA' ? { cuenta: { nombre: '<script>alert(1)</script>', codigo: '2020000000', correo: null } } : {}) } });
 } });
 let base;
 before(async () => {
@@ -73,7 +74,7 @@ describe('Portal sin Google: intranet y confirmación de eliminación', () => {
     assert.equal(llamadas.length, total);
   });
 
-  it('verifica intranet, protege la cookie y solo elimina con confirmación exacta', async () => {
+  it('programa a 30 días, conserva el comprobante y distingue el borrado completado', async () => {
     const res = await post('/acciones/eliminacion/verificar', null, formulario);
     assert.equal(res.status, 303);
     assert.equal(res.headers.get('location'), '/eliminar-cuenta');
@@ -88,11 +89,20 @@ describe('Portal sin Google: intranet y confirmación de eliminación', () => {
     assert.ok(!html.includes('123456'));
     assert.equal((await post('/acciones/eliminacion/confirmar', cookie, 'entiendo=si&confirmacion=eliminar')).status, 400);
     assert.equal(estado, 'LISTA');
-    assert.equal((await post('/acciones/eliminacion/confirmar', cookie, 'entiendo=si&confirmacion=ELIMINAR')).status, 303);
+    const confirmacion = await post('/acciones/eliminacion/confirmar', cookie, 'entiendo=si&confirmacion=ELIMINAR');
+    assert.equal(confirmacion.status, 303);
+    const maxAge = Number(confirmacion.headers.get('set-cookie').match(/Max-Age=(\d+)/)[1]);
+    assert.ok(maxAge > 30 * 86400 && maxAge <= 31 * 86400);
     const fin = await fetch(`${base}/eliminar-cuenta`, { headers: { cookie } });
     const resultado = await fin.text();
-    assert.ok(resultado.includes('Cuenta eliminada'));
+    assert.ok(resultado.includes('Eliminación programada'));
+    assert.ok(resultado.includes('hora de Lima'));
+    assert.ok(!resultado.includes('Cuenta eliminada'));
     assert.ok(!resultado.includes('2020000000'));
+    assert.ok(!resultado.includes('type="password"'));
+    estado = 'COMPLETADA';
+    const completada = await fetch(`${base}/eliminar-cuenta`, { headers: { cookie } });
+    assert.ok((await completada.text()).includes('Cuenta eliminada'));
   });
 
   it('un fallo de intranet no guarda cookie ni devuelve la contraseña en el HTML', async () => {
@@ -115,6 +125,7 @@ describe('Portal sin Google: intranet y confirmación de eliminación', () => {
   it('configuración de producción exige URLs y HTTPS público', () => {
     assert.throws(() => cargarConfiguracion({ NODE_ENV: 'production' }), /SITIO_PUBLICO_URL/);
     assert.throws(() => cargarConfiguracion({ NODE_ENV: 'production', SITIO_PUBLICO_URL: 'http://portal.test', API_BASE_URL: 'https://api.test/api' }), /HTTPS/);
+    assert.throws(() => cargarConfiguracion({ NODE_ENV: 'production', SITIO_PUBLICO_URL: 'https://portal.test', API_BASE_URL: 'http://api.test/api' }), /HTTPS/);
     assert.throws(() => cargarConfiguracion({ SOPORTE_CORREO: '<script>' }), /SOPORTE_CORREO/);
   });
 });

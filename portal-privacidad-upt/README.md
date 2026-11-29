@@ -49,14 +49,14 @@ el CAPTCHA o consultar la intranet: el portal contempla esos tiempos.
 Los formularios exigen el origen HTTPS exacto. `Referrer-Policy: same-origin`
 conserva Origin al enviarlos y evita enviar Referer a otros sitios. Se rechazan
 orígenes nulos o ausentes y solicitudes cross-site. La cookie temporal de borrado
-es HttpOnly, Secure, SameSite=Lax y caduca en 10 minutos. La contraseña se usa
+es HttpOnly, Secure y SameSite=Lax. La verificación inicial caduca en 10 minutos; al confirmar se convierte en un comprobante de hasta 31 días, que caduca un día después de la fecha de borrado. La contraseña se usa
 solo para la verificación: no se coloca en cookies, URLs, logs ni campos devueltos.
 
 La CSP solo permite formularios al propio sitio; `data:` se limita a imágenes
 para mostrar el CAPTCHA PNG. `Cache-Control: no-store, no-transform` evita que
 Cloudflare oculte el correo con un script incompatible con la CSP.
 
-La política 1.3 identifica al responsable y el plazo de 30 días. Esta variante
+La política 1.4 identifica al responsable y el plazo de 30 días. Esta variante
 no consulta GPS ni aplica geocercas. La identidad, sesiones, autorizaciones y
 vigencia/uso único del QR siguen comprobándose. Configurar los respaldos y logs
 externos con el máximo de 30 días acordado.
@@ -73,3 +73,12 @@ Después del deploy, abrir las tres páginas por HTTPS y completar el CAPTCHA y
 eliminación con una cuenta de prueba de intranet. El proceso no modifica la
 cuenta académica de la universidad. Las páginas informativas siguen disponibles
 si cae la API; el formulario informa el fallo sin afirmar que hubo borrado.
+
+## Borrado programado
+
+Confirmar revoca de inmediato acceso, sesiones, dispositivos y QR. La cuenta
+queda inactiva y se borra completamente de la base operativa a los 30 días.
+El portal muestra la fecha en hora de Lima y distingue PROGRAMADA de COMPLETADA.
+El acceso al comprobante no reinicia el plazo. No queda una referencia de bloqueo
+después del borrado. Desplegar primero la API con migración 018 y comprobar
+`eliminacion_cuenta_plazo_dias: 30` en `/api`; después publicar este portal.

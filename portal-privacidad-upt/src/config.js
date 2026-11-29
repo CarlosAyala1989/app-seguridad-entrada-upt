@@ -9,6 +9,7 @@ export function cargarConfiguracion(env = process.env) {
   if (publica.username || publica.password || publica.search || publica.hash || publica.pathname !== '/') throw new Error('SITIO_PUBLICO_URL debe contener solamente el origen del sitio.');
   if (produccion && publica.protocol !== 'https:') throw new Error('El portal público requiere HTTPS en producción.');
   if (!['https:', 'http:'].includes(api.protocol) || api.username || api.password || api.search || api.hash) throw new Error('API_BASE_URL no es válida.');
+  if (produccion && api.protocol !== 'https:') throw new Error('API_BASE_URL requiere HTTPS en producción para proteger las credenciales de intranet.');
   const correo = env.SOPORTE_CORREO || 'ca2022074266@virtual.upt.pe';
   if (!/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(correo)) throw new Error('SOPORTE_CORREO no es válido.');
   return Object.freeze({
