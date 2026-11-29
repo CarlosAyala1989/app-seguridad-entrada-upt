@@ -14,6 +14,17 @@ flutter analyze
 flutter test
 ```
 
+En Linux se ejecuta la aplicación real, también en modo debug:
+
+```bash
+flutter run -d linux
+```
+
+Usa la API `https://api-sin-google.fottuto.men/api`, restaura la sesión guardada
+o muestra la bienvenida y permite acceder con la intranet. El QR sin conexión
+requiere una cuenta y un dispositivo vinculados por la API; no se abre la
+demostración con credenciales ficticias al iniciar Linux.
+
 La configuración y los pendientes de publicación iOS se encuentran en
 [docs/app_store/PUBLICACION.md](docs/app_store/PUBLICACION.md).
 Las URL de privacidad, soporte y eliminación de `https://ingresoupt-estudiante.fottuto.men`
